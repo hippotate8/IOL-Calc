@@ -203,13 +203,24 @@ body.crop-locked .crop-panel.show .crop-actions{
   }
 }
 
+
+.eom-ad-trigger{display:block;flex:none;padding:0;border:0;background:transparent;line-height:0;cursor:pointer;border-radius:6px;width:auto;height:auto;min-height:0;box-shadow:none}
+.eom-ad-trigger:focus-visible{outline:2px solid var(--teal);outline-offset:3px}
+#eomAdDialog{box-sizing:border-box;border:0;border-radius:12px;padding:10px;width:min(94vw,620px);max-width:94vw;max-height:92vh;max-height:92dvh;overflow:auto;background:white;color:#17252b;margin:auto;box-shadow:0 12px 48px #0005}
+#eomAdDialog::backdrop{background:#0009}
+#eomAdDialog .eom-ad-toolbar{display:flex;justify-content:flex-end;margin-bottom:6px}
+#eomAdDialog .eom-ad-close{border:0;border-radius:8px;background:#eef4f4;color:#173b40;padding:8px 14px;cursor:pointer;font-size:15px;min-height:0;width:auto}
+#eomAdDialog .eom-ad-image{position:relative;width:100%;line-height:0}
+#eomAdDialog .eom-ad-image img{display:block;width:100%;height:auto}
+#eomAdDialog .eom-ad-qr{position:absolute;left:82.5%;top:80.8%;width:13%;height:11%;border-radius:3px;cursor:pointer}
+#eomAdDialog .eom-ad-order{display:block;margin-top:8px;padding:12px;text-align:center;border-radius:8px;background:#087f85;color:white;font-weight:700;text-decoration:none;line-height:1.4}
 </style>
 </head>
 <body>
 <div class="app">
 <header><div class="header-top">
 <div class="title"><h1><a class="title-link" href="https://www.ovid.com/jnls/jcrs/abstract/10.1097/j.jcrs.0000000000002055~biometry-driven-selection-of-iol-power-calculation-formulas?redirectionsource=fulltextview" target="_blank" rel="noopener noreferrer">IOL Formula Selector</a></h1><div class="tagline">Biometry-Driven Formula Selection from the ESCRS IOL Calculator</div></div>
-<div class="logos"><img class="eom" src="eom_logo.png" alt="EOM"><a class="yes-link" href="https://yes-oph.com" target="_blank" rel="noopener noreferrer" aria-label="YES Eye Clinic 홈페이지 열기"><img class="yes" src="yes_logo.png" alt="YES Eye Clinic"></a></div>
+<div class="logos"><button type="button" class="eom-ad-trigger" aria-label="View Hanguk EOM products" onclick="document.getElementById('eomAdDialog').showModal()"><img class="eom" src="eom_logo.png" alt="EOM"></button><a class="yes-link" href="https://yes-oph.com" target="_blank" rel="noopener noreferrer" aria-label="YES Eye Clinic 홈페이지 열기"><img class="yes" src="yes_logo.png" alt="YES Eye Clinic"></a></div>
 </div></header>
 <main>
   <div class="grid">
@@ -837,4 +848,9 @@ window.addEventListener('load',()=>{
  if('caches' in window){caches.keys().then(keys=>Promise.all(keys.map(k=>caches.delete(k)))).catch(()=>{})}
 });
 
-</script></body></html>
+</script><dialog id="eomAdDialog" aria-label="Hanguk EOM product advertisement" onclick="if(event.target===this){const r=this.getBoundingClientRect();if(event.clientX<r.left||event.clientX>r.right||event.clientY<r.top||event.clientY>r.bottom)this.close();}">
+<div class="eom-ad-toolbar"><button type="button" class="eom-ad-close" onclick="document.getElementById('eomAdDialog').close()" autofocus>Close ×</button></div>
+<div class="eom-ad-image"><img src="eom_advertisement.jpg" alt="Hanguk EOM slit lamp yellow filters EOM-YF1 and EOM-YF2" loading="lazy"><a class="eom-ad-qr" href="https://forms.gle/JF75qJpZSKAEaaqc8" target="_blank" rel="noopener noreferrer" aria-label="Open order form"></a></div>
+<a class="eom-ad-order" href="https://forms.gle/JF75qJpZSKAEaaqc8" target="_blank" rel="noopener noreferrer">주문서 작성 / Order Form</a>
+</dialog>
+</body></html>
